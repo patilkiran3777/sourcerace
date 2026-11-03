@@ -1,5 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { AE, BD, CA, ET, IN, KE, NL, NP, SL, TH, TZ, UG, US, ZW } from 'country-flag-icons/react/3x2';
+import {
+  AE, AL, BD, BF, BJ, BO, CA, CG, CI, CM, CN, ET, GH, IN, KE, LA, LK, MG, ML, MM, NG, NI, NL, NP, PG, PH, PK, RW, SL, SN, TH, TZ, UG, US, VN, ZA, ZM, ZW,
+} from 'country-flag-icons/react/3x2';
 import { ArrowUpRight, Minus, Plus, RotateCcw } from 'lucide-react';
 import { locations } from '../../data/content.js';
 import { COUNTRIES, MAP_HEIGHT, MAP_WIDTH, project } from '../../data/worldMap.js';
@@ -8,7 +10,9 @@ import useSectionReveal from '../../hooks/useSectionReveal.js';
 import { gsap, MQ } from '../../animations/gsapConfig.js';
 import '../../styles/sections/locations.css';
 
-const FLAGS = { AE, BD, CA, ET, IN, KE, NL, NP, SL, TH, TZ, UG, US, ZW };
+const FLAGS = {
+  AE, AL, BD, BF, BJ, BO, CA, CG, CI, CM, CN, ET, GH, IN, KE, LA, LK, MG, ML, MM, NG, NI, NL, NP, PG, PH, PK, RW, SL, SN, TH, TZ, UG, US, VN, ZA, ZM, ZW,
+};
 const HOME = { cx: MAP_WIDTH / 2, cy: MAP_HEIGHT / 2, zoom: 1 };
 const MAX_ZOOM = 6;
 
@@ -134,7 +138,7 @@ export default function Locations() {
 
         <div className="loc__grid">
           <div className="loc__panel" id="loc-panel" role="tabpanel" aria-labelledby={`loc-tab-${mode}`}>
-            <ul className={`loc__list loc__list--${look}`}>
+            <ul className={`loc__list loc__list--${look} ${mode === 'countries' ? 'loc__list--countries' : ''}`}>
               {tab.items.map((l) => {
                 const props = {
                   className: `loc__item ${hovered === l.id ? 'is-hot' : ''}`,

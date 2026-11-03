@@ -104,3 +104,11 @@
   .loc__tab { flex: 1; justify-content: center; padding-inline: 10px; }
   .loc__list--offices, .loc__list--partners { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Countries Served: 33 entries, so a compact two-column grid (after the breakpoints above so it wins) */
+.loc__list--countries { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; align-content: start; }
+.loc__list--countries .loc__item { gap: 8px; padding: 8px 10px 8px 8px; border-radius: 14px; }
+.loc__list--countries .loc__flag { width: 26px; }
+.loc__list--countries .loc__name { font-size: 0.84rem; }
+.loc__list--countries .loc__swatch { width: 9px; height: 9px; }
+@media (max-width: 1100px) and (min-width: 561px) { .loc__list--countries { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
