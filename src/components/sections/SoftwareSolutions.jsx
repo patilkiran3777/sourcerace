@@ -1,6 +1,7 @@
 import { solutions } from '../../data/content.js';
 import Button from '../ui/Button.jsx';
 import SplitText from '../ui/SplitText.jsx';
+import SolutionWidget from './SolutionWidgets.jsx';
 import useSectionReveal from '../../hooks/useSectionReveal.js';
 import { gsap, ScrollTrigger, MQ } from '../../animations/gsapConfig.js';
 import '../../styles/sections/solutions.css';
@@ -21,10 +22,10 @@ export default function SoftwareSolutions() {
         y: 110, autoAlpha: 0, duration: 1.3, ease: 'expo.out', stagger: { each: 0.1, from: 'start' },
         scrollTrigger: { trigger: q('.solutions__grid')[0], start: 'top 82%', once: true },
       });
-      q('.solution__media img').forEach((img) => {
-        gsap.fromTo(img, { yPercent: 6 }, {
+      q('.solution__widget').forEach((el) => {
+        gsap.fromTo(el, { yPercent: 6 }, {
           yPercent: -6, ease: 'none',
-          scrollTrigger: { trigger: img.closest('.solution'), start: 'top bottom', end: 'bottom top', scrub: true },
+          scrollTrigger: { trigger: el.closest('.solution'), start: 'top bottom', end: 'bottom top', scrub: true },
         });
       });
     });
@@ -52,7 +53,7 @@ export default function SoftwareSolutions() {
           {solutions.items.map((s) => (
             <li key={s.id} className={`solution solution--${s.size}`} onPointerMove={onPointerMove}>
               <div className="solution__media" aria-hidden="true">
-                <img src={s.image} alt="" loading="lazy" />
+                <div className="solution__widget"><SolutionWidget name={s.widget} /></div>
               </div>
               <div className="solution__body">
                 <h3 className="solution__title">{s.title}</h3>

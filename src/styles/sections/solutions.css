@@ -79,9 +79,8 @@
   content: ''; position: absolute; inset: -2px;
   background: linear-gradient(180deg, rgba(31, 31, 31, 0.4) 0%, rgba(30, 30, 30, 0.6) 45%, #1e1e1e 94%);
 }
-.solution__media img {
-  /* show the whole widget frame at full width; the bottom fades into the card */
-  display: block; width: 100%; height: auto;
+.solution__widget {
+  /* the product-UI widget at full media width; the bottom fades into the card */
   filter: saturate(0.8) brightness(0.9); transition: filter 0.8s var(--ease-out);
 }
 
@@ -100,7 +99,7 @@
 
 /* Active (scroll-focused) or hovered card */
 .solution.is-active .solution__title, .solution:hover .solution__title { color: #fff; }
-.solution.is-active .solution__media img, .solution:hover .solution__media img { filter: saturate(1.1) brightness(1.1); }
+.solution.is-active .solution__widget, .solution:hover .solution__widget { filter: saturate(1.1) brightness(1.1); }
 .solution.is-active::before, .solution:hover::before { filter: brightness(1.35) saturate(1.2); }
 
 @media (max-width: 1100px) {

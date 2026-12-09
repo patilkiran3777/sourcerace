@@ -12,6 +12,7 @@
   "dependencies": {
     "@fontsource/inter": "^5.1.0",
     "@fontsource/montserrat": "^5.1.0",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
     "@fontsource/poppins": "^5.1.0",
     "@gsap/react": "^2.1.1",
     "cal-sans": "^1.0.1",

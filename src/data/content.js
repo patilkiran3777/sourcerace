@@ -249,19 +249,20 @@ export const solutions = {
   cta: { label: 'Explore More', href: ROUTES.solutions },
   items: [
     {
-      id: 'monitoring', size: 'sm', image: img('solutions/npk-widget'),
+      // `widget` = product-UI illustration from components/sections/SolutionWidgets.jsx
+      id: 'monitoring', size: 'sm', widget: 'co2',
       title: 'Real-Time Monitoring',
       text: 'Carbon farming is all about accurate, prove-able data. Our Digital Mapping System works with farmer, soil, crop, supply chain and ecosystem levels',
     },
     {
-      id: 'fieldminder', size: 'lg', image: img('solutions/fieldminder'),
+      id: 'fieldminder', size: 'lg', widget: 'forecast',
       // `\n` = line break from the design (rendered via white-space: pre-line).
       title: 'Introducing The Various Features Of The FieldMinder\nApplications',
       text: 'Discover our powerful features to boost your farmland',
     },
-    { id: 'analysis', size: 'sm', image: img('solutions/npk-widget'), title: 'Analysis & Health\nPrediction', text: 'Early detection of soil and crop conditions using AI' },
-    { id: 'sensors', size: 'sm', image: img('solutions/npk-widget'), title: 'Sensor Device\nIntegration', text: 'Connect with IoT devices to collect live data' },
-    { id: 'dataviz', size: 'sm', image: img('solutions/npk-widget'), title: 'Data\nVisualization', text: 'Dashboard that displays interactive graphs and maps' },
+    { id: 'analysis', size: 'sm', widget: 'health', title: 'Analysis & Health\nPrediction', text: 'Early detection of soil and crop conditions using AI' },
+    { id: 'sensors', size: 'sm', widget: 'risk', title: 'Sensor Device\nIntegration', text: 'Connect with IoT devices to collect live data' },
+    { id: 'dataviz', size: 'sm', widget: 'map', title: 'Data\nVisualization', text: 'Dashboard that displays interactive graphs and maps' },
   ],
 };
 

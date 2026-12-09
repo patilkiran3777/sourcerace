@@ -1,0 +1,22 @@
+/* Product-UI widgets inside the Software Solutions cards (see SolutionWidgets.jsx).
+   Coordinates are Figma design px; .sw-frame is scaled to the card width via --sw-k. */
+.sw-stage { position: relative; width: 100%; }
+.sw-frame {
+  position: absolute; top: 0; left: 0;
+  transform: scale(var(--sw-k, 1)); transform-origin: 0 0;
+  font-family: 'Inter', system-ui, sans-serif; line-height: normal;
+  -webkit-font-smoothing: antialiased;
+}
+.sw-card {
+  position: relative; width: 100%; height: 100%; box-sizing: border-box; overflow: hidden;
+  background: #29292b; border: 1px solid #444544;
+}
+.sw-t { position: absolute; white-space: nowrap; line-height: normal; }
+.sw-t--jakarta { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; }
+.sw-t--r { translate: -100% 0; }
+.sw-t--c { translate: -50% 0; }
+.sw-b { position: absolute; box-sizing: border-box; overflow: hidden; }
+.sw-b--line { border: 0.935px solid #2a312c; }
+.sw-b--float { box-shadow: 0 0.559px 2.242px rgba(0, 0, 0, 0.1); }
+.sw-i { position: absolute; display: block; max-width: none; }
+.sw-i--cover { object-fit: cover; }
