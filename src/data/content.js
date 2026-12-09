@@ -305,6 +305,7 @@ export const locations = {
     { id: 'zimbabwe', name: 'Zimbabwe', iso: '716', flag: 'ZW', coords: [29.8, -19], color: '#a47148' },
   ],
   // Countries with SourceTrace project implementations (client-supplied list).
+  // Somaliland has no ISO code: its map shape is tagged 'somaliland' in worldMap.js and the flag is local.
   countries: [
     { id: 'c-albania', name: 'Albania', iso: '008', flag: 'AL', coords: [20, 41.1], color: '#1e6b34' },
     { id: 'c-bangladesh', name: 'Bangladesh', iso: '050', flag: 'BD', coords: [90.3, 23.7], color: '#2f8f4e' },
@@ -315,8 +316,10 @@ export const locations = {
     { id: 'c-china', name: 'China', iso: '156', flag: 'CN', coords: [103, 35], color: '#5cc08f' },
     { id: 'c-congo', name: 'Congo', iso: '178', flag: 'CG', coords: [15.2, -0.7], color: '#239b7a' },
     { id: 'c-ethiopia', name: 'Ethiopia', iso: '231', flag: 'ET', coords: [39.5, 9], color: '#6ea83a' },
+    { id: 'c-fiji', name: 'Fiji', iso: '242', flag: 'FJ', coords: [178.1, -17.7], color: '#4fb86b' },
     { id: 'c-ghana', name: 'Ghana', iso: '288', flag: 'GH', coords: [-1, 7.9], color: '#98b81d' },
     { id: 'c-india', name: 'India', iso: '356', flag: 'IN', coords: [78.9, 21], color: '#37c737' },
+    { id: 'c-indonesia', name: 'Indonesia', iso: '360', flag: 'ID', coords: [113.9, -0.8], color: '#1f8a70' },
     { id: 'c-ivory-coast', name: 'Ivory Coast', iso: '384', flag: 'CI', coords: [-5.5, 7.6], color: '#7fb446' },
     { id: 'c-kenya', name: 'Kenya', iso: '404', flag: 'KE', coords: [37.9, 0.2], color: '#2c7d3f' },
     { id: 'c-laos', name: 'Laos', iso: '418', flag: 'LA', coords: [102.5, 19.5], color: '#48a868' },
@@ -332,6 +335,7 @@ export const locations = {
     { id: 'c-rwanda', name: 'Rwanda', iso: '646', flag: 'RW', coords: [29.9, -2], color: '#98b81d' },
     { id: 'c-senegal', name: 'Senegal', iso: '686', flag: 'SN', coords: [-14.5, 14.5], color: '#37c737' },
     { id: 'c-sierra-leone', name: 'Sierra Leone', iso: '694', flag: 'SL', coords: [-11.8, 8.5], color: '#7fb446' },
+    { id: 'c-somaliland', name: 'Somaliland', iso: 'somaliland', flag: 'SOMALILAND', coords: [45.5, 9.7], color: '#6ea83a' },
     { id: 'c-south-africa', name: 'South Africa', iso: '710', flag: 'ZA', coords: [24, -29], color: '#2c7d3f' },
     { id: 'c-sri-lanka', name: 'Sri Lanka', iso: '144', flag: 'LK', coords: [80.7, 7.8], color: '#48a868' },
     { id: 'c-tanzania', name: 'Tanzania', iso: '834', flag: 'TZ', coords: [34.9, -6.4], color: '#1e6b34' },

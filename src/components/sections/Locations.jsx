@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
-  AE, AL, BD, BF, BJ, BO, CA, CG, CI, CM, CN, ET, GH, IN, KE, LA, LK, MG, ML, MM, NG, NI, NL, NP, PG, PH, PK, RW, SL, SN, TH, TZ, UG, US, VN, ZA, ZM, ZW,
+  AE, AL, BD, BF, BJ, BO, CA, CG, CI, CM, CN, ET, FJ, GH, ID, IN, KE, LA, LK, MG, ML, MM, NG, NI, NL, NP, PG, PH, PK, RW, SL, SN, TH, TZ, UG, US, VN, ZA, ZM, ZW,
 } from 'country-flag-icons/react/3x2';
 import { ArrowUpRight, Minus, Plus, RotateCcw } from 'lucide-react';
 import { locations } from '../../data/content.js';
@@ -11,8 +11,17 @@ import { gsap, MQ } from '../../animations/gsapConfig.js';
 import '../../styles/sections/locations.css';
 
 const FLAGS = {
-  AE, AL, BD, BF, BJ, BO, CA, CG, CI, CM, CN, ET, GH, IN, KE, LA, LK, MG, ML, MM, NG, NI, NL, NP, PG, PH, PK, RW, SL, SN, TH, TZ, UG, US, VN, ZA, ZM, ZW,
+  AE, AL, BD, BF, BJ, BO, CA, CG, CI, CM, CN, ET, FJ, GH, ID, IN, KE, LA, LK, MG, ML, MM, NG, NI, NL, NP, PG, PH, PK, RW, SL, SN, TH, TZ, UG, US, VN, ZA, ZM, ZW,
 };
+/* Somaliland isn't in country-flag-icons: green / white with black star / red tricolour. */
+const SOMALILAND = () => (
+  <svg viewBox="0 0 900 600">
+    <path fill="#009f3d" d="M0 0h900v200H0z" /><path fill="#fff" d="M0 200h900v200H0z" /><path fill="#d21034" d="M0 400h900v200H0z" />
+    <path d="M450 230l20.2 62.2h65.4l-52.9 38.4 20.2 62.2L450 354.4l-52.9 38.4 20.2-62.2-52.9-38.4h65.4z" transform="translate(0 -12)" />
+  </svg>
+);
+FLAGS.SOMALILAND = SOMALILAND;
+
 const HOME = { cx: MAP_WIDTH / 2, cy: MAP_HEIGHT / 2, zoom: 1 };
 const MAX_ZOOM = 6;
 
