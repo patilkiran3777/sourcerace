@@ -1,0 +1,35 @@
+/* /supply-chain-management — page-specific layout (shared blocks live in inner.css). */
+
+.sc-benefit__photo { aspect-ratio: 760 / 700; }
+.in-split__copy .sc-h2 { font-size: clamp(1.9rem, 1rem + 2vw, 3.25rem); line-height: 1.14; letter-spacing: -0.01em; }
+.sc-text { font-size: clamp(1rem, 0.9rem + 0.25vw, 1.1875rem); }
+
+/* GPS map */
+.sc-gps .in-split__copy > div { display: flex; flex-direction: column; gap: 20px; }
+.sc-gps .in-h2 { font-size: var(--in-h2-sm); line-height: 1.14; }
+.sc-map { position: relative; overflow: hidden; border-radius: 40px; aspect-ratio: 820 / 720; }
+.sc-map > img { width: 100%; height: 100%; object-fit: cover; }
+.sc-map__route { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sc-map__route path {
+  fill: none; stroke: var(--c-lime); stroke-width: 5; stroke-linecap: round; vector-effect: non-scaling-stroke;
+  stroke-dasharray: 0.6 2.4; animation: sc-march 6s linear infinite;
+}
+@keyframes sc-march { to { stroke-dashoffset: -30; } }
+.sc-map__pin {
+  position: absolute; width: 22px; height: 22px; translate: -50% -50%; border-radius: 50%;
+  background: var(--c-lime); border: 4px solid var(--in-forest);
+  box-shadow: 0 0 0 4px rgba(192, 238, 17, 0.35), 0 0 24px rgba(192, 238, 17, 0.6);
+  animation: sc-ping 2.4s var(--ease-out) infinite; animation-delay: calc(var(--i) * 0.4s);
+}
+@keyframes sc-ping { 0%, 100% { box-shadow: 0 0 0 4px rgba(192, 238, 17, 0.35), 0 0 24px rgba(192, 238, 17, 0.6); } 50% { box-shadow: 0 0 0 12px rgba(192, 238, 17, 0), 0 0 24px rgba(192, 238, 17, 0.6); } }
+@media (prefers-reduced-motion: reduce) { .sc-map__route path, .sc-map__pin { animation: none; } }
+
+/* Final CTA */
+.sc-cta { padding: 40px 0 var(--in-section); background: #fff; }
+.sc-cta__box { overflow: hidden; border-radius: clamp(32px, 2.9vw, 56px); background: var(--in-forest); }
+.sc-cta__band { padding: clamp(40px, 3.75vw, 72px) clamp(28px, 5vw, 96px); background: linear-gradient(90deg, var(--c-lime) 0%, #7edb2a 100%); }
+.sc-cta__title { font-family: var(--ff-display); font-weight: 600; font-size: var(--in-h2); line-height: 1.1; letter-spacing: -0.015em; color: var(--in-forest); }
+.sc-cta__body { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; padding: clamp(40px, 3.75vw, 72px) clamp(28px, 5vw, 96px); }
+.sc-cta__lead { font-family: var(--ff-display); font-weight: 600; font-size: clamp(1.3rem, 1rem + 0.8vw, 1.875rem); line-height: 1.4; color: #fff; }
+.sc-cta__text { font-size: clamp(1rem, 0.9rem + 0.35vw, 1.3125rem); line-height: 1.65; color: rgba(255, 255, 255, 0.72); }
+.sc-cta__btn { margin-top: 16px; }

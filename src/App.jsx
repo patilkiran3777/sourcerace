@@ -5,6 +5,13 @@ import WhatsAppButton from './components/layout/WhatsAppButton.jsx';
 import Home from './pages/Home.jsx';
 import AgricultureSolutions from './pages/AgricultureSolutions.jsx';
 import AgricultureOption2 from './pages/AgricultureOption2.jsx';
+import FarmTraceability from './pages/FarmTraceability.jsx';
+import FarmManagement from './pages/FarmManagement.jsx';
+import SupplyChain from './pages/SupplyChain.jsx';
+import ValueChain from './pages/ValueChain.jsx';
+import FarmingSystems from './pages/FarmingSystems.jsx';
+import CarbonFarming from './pages/CarbonFarming.jsx';
+import EudrSoftware from './pages/EudrSoftware.jsx';
 import { currentPath } from './router.js';
 import { useEffect } from 'react';
 import { initSmoothScroll } from './animations/smoothScroll.js';
@@ -15,6 +22,14 @@ const PAGES = {
   '/agriculture-solutions': AgricultureOption2,
   '/agriculture-solutions/option-1': AgricultureSolutions,
   '/agriculture-solutions/option-2': AgricultureOption2,
+  // Solution inner pages (Figma "inner page").
+  '/farm-traceability': FarmTraceability,
+  '/farm-management': FarmManagement,
+  '/supply-chain-management': SupplyChain,
+  '/agricultural-value-chain': ValueChain,
+  '/farming-systems': FarmingSystems,
+  '/carbon-farming': CarbonFarming,
+  '/eudr-compliant-software': EudrSoftware,
 };
 
 export default function App() {

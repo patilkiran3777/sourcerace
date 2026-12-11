@@ -1,0 +1,82 @@
+/* /farm-traceability — page-specific layout (shared blocks live in inner.css). */
+
+/* One platform to do it all: 3 + 2 cards */
+.ft-platform { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; }
+.ft-platform > li { grid-column: span 2; }
+.ft-platform > li:nth-child(n + 4) { grid-column: span 3; }
+@media (max-width: 1023px) {
+  .ft-platform { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ft-platform > li, .ft-platform > li:nth-child(n + 4) { grid-column: span 1; }
+  .ft-platform > li:last-child { grid-column: span 2; }
+}
+@media (max-width: 640px) {
+  .ft-platform { grid-template-columns: minmax(0, 1fr); }
+  .ft-platform > li:last-child { grid-column: span 1; }
+}
+
+/* One Platform. All the Tech. */
+.ft-tech { display: grid; grid-template-columns: minmax(0, 760fr) minmax(0, 880fr); gap: clamp(40px, 4.2vw, 80px); align-items: center; }
+.ft-cycle { position: relative; width: 100%; max-width: 760px; aspect-ratio: 760 / 680; container-type: inline-size; }
+/* Bands run node-centre to node-centre so their rounded ends sit hidden behind the circles. */
+.ft-cycle__band {
+  position: absolute; left: 50%; top: 50%; width: 102cqi; height: 19.7cqi; border-radius: 999px; translate: -50% -50%;
+}
+.ft-cycle__band--a { rotate: -43.5deg; background: linear-gradient(90deg, rgba(55, 199, 55, 0.9), rgba(192, 238, 17, 0.9)); }
+.ft-cycle__band--b { rotate: 43.5deg; background: linear-gradient(90deg, rgba(55, 199, 55, 0.55), rgba(192, 238, 17, 0.55)); }
+.ft-cycle__core {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.3cqi;
+  width: 35.5cqi; aspect-ratio: 1; border-radius: 50%; border: 1.3cqi solid rgba(0, 25, 15, 0.08); background: #fff;
+  box-shadow: 0 20px 60px rgba(0, 26, 15, 0.25); text-align: center; color: var(--in-forest);
+  font-family: var(--ff-display); font-weight: 600;
+}
+.ft-cycle__core strong { font-weight: 600; font-size: 3.95cqi; letter-spacing: -0.01em; }
+.ft-cycle__core strong span { color: var(--in-accent); }
+.ft-cycle__core > span { max-width: 20cqi; font-size: 2.5cqi; line-height: 1.25; }
+.ft-cycle__node {
+  position: absolute; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6cqi;
+  width: 25cqi; aspect-ratio: 1; padding: 2cqi; border-radius: 50%; border: 4px solid var(--c-lime); background: #fff;
+  box-shadow: 0 14px 40px rgba(0, 26, 15, 0.2); color: var(--in-forest); text-align: center;
+  font-family: var(--ff-display); font-weight: 600; font-size: clamp(9px, 2.1cqi, 16px); line-height: 1.2;
+  transition: scale var(--dur) var(--ease-out);
+}
+.ft-cycle__node svg { width: 5.8cqi; height: 5.8cqi; }
+.ft-cycle__node:hover { scale: 1.06; }
+.ft-cycle__node:nth-child(1) { left: 7.9%; top: 4.4%; }
+.ft-cycle__node:nth-child(2) { left: 68.4%; top: 4.4%; }
+.ft-cycle__node:nth-child(3) { left: 7.9%; top: 69.1%; }
+.ft-cycle__node:nth-child(4) { left: 68.4%; top: 69.1%; }
+/* Idle loop, switched on (.is-live) once the GSAP entrance finishes. */
+.ft-cycle__band { overflow: hidden; }
+.ft-cycle__band::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; opacity: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.55) 50%, transparent 100%) no-repeat;
+  background-size: 30% 100%; background-position: -40% 0;
+}
+.ft-cycle__core::before, .ft-cycle__core::after {
+  content: ''; position: absolute; inset: -1.3cqi; z-index: -1; border-radius: 50%;
+  border: 2px solid var(--c-lime); opacity: 0; pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ft-cycle.is-live .ft-cycle__band::after { opacity: 1; animation: ft-sweep 4.5s ease-in-out infinite; }
+  .ft-cycle.is-live .ft-cycle__band--b::after { animation-delay: 2.25s; }
+  .ft-cycle.is-live .ft-cycle__core::before { animation: ft-pulse 3.2s ease-out infinite; }
+  .ft-cycle.is-live .ft-cycle__core::after { animation: ft-pulse 3.2s ease-out 1.6s infinite; }
+}
+@keyframes ft-sweep {
+  0% { background-position: -40% 0; }
+  60%, 100% { background-position: 140% 0; }
+}
+@keyframes ft-pulse {
+  0% { opacity: 0.8; scale: 1; }
+  100% { opacity: 0; scale: 1.55; }
+}
+
+@media (max-width: 1100px) {
+  .ft-tech { grid-template-columns: minmax(0, 1fr); }
+  .ft-cycle { margin-inline: auto; }
+}
+
+/* Sectors */
+.ft-sectors__head .in-h2 { font-size: var(--in-h2-sm); line-height: 1.14; }
+.ft-sectors__head .in-head__main { max-width: 860px; }

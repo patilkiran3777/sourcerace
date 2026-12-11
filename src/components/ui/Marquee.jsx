@@ -6,7 +6,7 @@ import { gsap, useGSAP, MQ } from '../../animations/gsapConfig.js';
  * exactly one copy width, so the loop has no visible seam. Hover/focus eases
  * the speed to zero. With reduced motion it becomes a static, scrollable row.
  */
-export default function Marquee({ items, renderItem, speed = 40, className = '', label }) {
+export default function Marquee({ items, renderItem, speed = 40, className = '', label, reverse = false }) {
   const root = useRef(null);
   useGSAP(() => {
     const mm = gsap.matchMedia();
@@ -16,9 +16,10 @@ export default function Marquee({ items, renderItem, speed = 40, className = '',
       let tween;
       const build = () => {
         tween?.kill();
-        gsap.set(track, { x: 0 });
         const dist = first.offsetWidth;
-        tween = gsap.to(track, { x: -dist, duration: dist / speed, ease: 'none', repeat: -1 });
+        // reverse: run left → right by tweening from -dist back to 0.
+        gsap.set(track, { x: reverse ? -dist : 0 });
+        tween = gsap.to(track, { x: reverse ? 0 : -dist, duration: dist / speed, ease: 'none', repeat: -1 });
       };
       build();
       const slow = () => gsap.to(tween, { timeScale: 0, duration: 0.6, ease: 'power2.out' });
