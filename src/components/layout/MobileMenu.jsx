@@ -3,10 +3,12 @@ import { gsap } from '../../animations/gsapConfig.js';
 import { ROUTES, social } from '../../data/content.js';
 import Button from '../ui/Button.jsx';
 import { ChevronDown, SocialIcon } from '../ui/Icons.jsx';
+import { matches } from '../../router.js';
 
 export default function MobileMenu({ open, onClose, items }) {
   const ref = useRef(null);
-  const [expanded, setExpanded] = useState(null);
+  // Open the submenu that holds the current page, so its active link is visible.
+  const [expanded, setExpanded] = useState(() => items.find((it) => it.children && it.active)?.label ?? null);
 
   useEffect(() => {
     const el = ref.current;
@@ -37,7 +39,7 @@ export default function MobileMenu({ open, onClose, items }) {
               {item.children ? (
                 <>
                   <button
-                    className="mobile-menu__link"
+                    className={`mobile-menu__link ${item.active ? 'is-active' : ''}`}
                     aria-expanded={expanded === item.label}
                     onClick={() => setExpanded((e) => (e === item.label ? null : item.label))}
                   >
@@ -46,7 +48,12 @@ export default function MobileMenu({ open, onClose, items }) {
                   </button>
                   <ul className={`mobile-menu__sub ${expanded === item.label ? 'is-open' : ''}`}>
                     {item.children.map((c) => (
-                      <li key={c.label}><a href={c.href} onClick={onClose} tabIndex={expanded === item.label ? 0 : -1}>{c.label}</a></li>
+                      <li key={c.label}>
+                        <a
+                          href={c.href} onClick={onClose} tabIndex={expanded === item.label ? 0 : -1}
+                          className={matches(c.href) ? 'is-active' : undefined} aria-current={matches(c.href) ? 'page' : undefined}
+                        >{c.label}</a>
+                      </li>
                     ))}
                   </ul>
                 </>

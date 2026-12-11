@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { gsap } from '../../animations/gsapConfig.js';
 import { ChevronDown } from '../ui/Icons.jsx';
+import { matches } from '../../router.js';
 
 function Dropdown({ item }) {
   const [open, setOpen] = useState(false);
@@ -49,7 +50,11 @@ function Dropdown({ item }) {
       <div className="nav__panel" id={id} ref={panel} style={{ display: 'none' }}>
         <ul>
           {item.children.map((c) => (
-            <li key={c.label}><a href={c.href}>{c.label}</a></li>
+            <li key={c.label}>
+              {matches(c.href)
+                ? <a href={c.href} className="is-active" aria-current="page">{c.label}</a>
+                : <a href={c.href}>{c.label}</a>}
+            </li>
           ))}
         </ul>
       </div>
