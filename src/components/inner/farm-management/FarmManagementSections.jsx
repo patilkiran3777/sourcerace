@@ -53,7 +53,13 @@ export function Countries() {
       <div className="in-wrap">
         <SectionHead
           title={CO.title} id="fm-countries-title" className="fm-countries__head"
-          aside={<p className="fm-countries__stat" data-reveal="" aria-hidden="true">{CO.stat}</p>}
+          aside={(
+            <div className="fm-countries__stat" data-reveal="">
+              <strong aria-hidden="true">{CO.stat.value}</strong>
+              <span className="fm-countries__label">{CO.stat.label}</span>
+              <span className="fm-countries__caption">{CO.stat.caption.map((l) => <span key={l}>{l}</span>)}</span>
+            </div>
+          )}
         />
         <ul className="in-tiles" data-reveal-group="">
           {CO.items.map((t, i) => (

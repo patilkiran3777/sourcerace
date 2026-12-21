@@ -90,6 +90,18 @@ SectionHead.propTypes = {
   dark: PropTypes.bool, center: PropTypes.bool, aside: PropTypes.node, className: PropTypes.string,
 };
 
+/** Check-mark list (Figma "Farming / List item"): lime-tinted check badge + one line each. */
+export function CheckList({ items, dark, className = '' }) {
+  return (
+    <ul className={`in-checks${dark ? ' in-checks--dark' : ''} ${className}`} data-reveal-group="">
+      {items.map((t) => (
+        <li key={t}><span className="in-checks__ico" aria-hidden="true"><Check size={15} strokeWidth={2.5} /></span>{t}</li>
+      ))}
+    </ul>
+  );
+}
+CheckList.propTypes = { items: PropTypes.arrayOf(PropTypes.string).isRequired, dark: PropTypes.bool, className: PropTypes.string };
+
 /** Underlined uppercase text link with arrow ("View all case studies →"). */
 export function TextLink({ href, children, light, className = '' }) {
   return (

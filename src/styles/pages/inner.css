@@ -424,3 +424,10 @@
    frame and slides via `top`, which GSAP never folds into transform. */
 .has-scroll-fx .is-parallax > img { position: relative; top: var(--py, 0%); height: 112%; }
 .has-scroll-fx .is-parallax--hero > img { height: 106%; } /* smaller drift keeps faces/heads in frame at rest */
+
+/* Check-mark list (CheckList) — Figma "Farming / List item": 26px badge, 18px/1.5 medium text */
+.in-checks { display: flex; flex-direction: column; gap: 16px; }
+.in-checks li { display: flex; align-items: flex-start; gap: 14px; font-weight: 500; font-size: clamp(1rem, 0.95rem + 0.15vw, 1.125rem); line-height: 1.5; color: var(--in-forest); }
+.in-checks__ico { display: grid; place-items: center; flex: none; width: 26px; height: 26px; margin-top: 0.5px; border-radius: 13px; background: var(--in-chip); color: var(--in-accent); }
+.in-checks--dark li { color: rgba(255, 255, 255, 0.88); }
+.in-checks--dark .in-checks__ico { background: rgba(192, 238, 17, 0.16); color: var(--c-lime); }

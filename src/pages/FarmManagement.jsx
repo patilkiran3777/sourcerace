@@ -8,7 +8,7 @@ import '../styles/pages/inner-farm-management.css';
 export default function FarmManagement() {
   usePageTitle(meta.title);
   return (
-    <InnerPage>
+    <InnerPage className="fm-page">
       <InnerHero {...hero} />
       <Potential />
       <RecordKeeping />

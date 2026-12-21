@@ -16,5 +16,17 @@
 
 .fm-countries__head .in-h2 { font-size: var(--in-h2-sm); line-height: 1.14; }
 .fm-countries__head .in-head__main { max-width: 1000px; }
-.fm-countries__stat { font-family: var(--ff-stat); font-size: clamp(6rem, 3rem + 6vw, 10rem); line-height: 0.85; color: var(--c-lime); }
-@media (max-width: 900px) { .fm-countries__stat { display: none; } }
+/* Stat block (v2): big number + label + caption behind a left rule */
+.fm-countries__stat { display: flex; flex-direction: column; gap: 6px; flex: none; padding-left: 28px; border-left: 2px solid rgba(52, 135, 53, 0.3); white-space: nowrap; }
+.fm-countries__stat strong { font-family: var(--ff-stat); font-weight: 400; font-size: clamp(6rem, 3rem + 6vw, 10rem); line-height: 0.9; color: var(--c-lime); }
+.fm-countries__label { font-family: var(--ff-display); font-weight: 600; font-size: clamp(1.4rem, 1.1rem + 0.6vw, 1.875rem); line-height: 1.2; letter-spacing: -0.4px; color: var(--in-forest); }
+.fm-countries__caption { display: flex; flex-direction: column; font-weight: 500; font-size: 16px; line-height: 1.5; color: #3c463d; }
+@media (max-width: 900px) {
+  .fm-countries__stat { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 16px; white-space: normal; }
+  .fm-countries__stat strong { font-size: 4.5rem; }
+  .fm-countries__caption { flex-basis: 100%; flex-direction: row; gap: 0.3em; flex-wrap: wrap; }
+}
+
+/* v2 review fixes: tighter vertical rhythm (112px section padding at 1920) */
+.in-page.fm-page { --in-section: clamp(72px, 5.83vw, 112px); }
+.fm-page .in-media { padding-top: var(--in-section); }

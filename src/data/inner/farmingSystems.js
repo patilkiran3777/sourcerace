@@ -1,4 +1,4 @@
-/* Farming Systems page (/farming-systems) — Figma "inner page" › farming-systems redesign v2 (429:8669). */
+/* Farming Systems page (/farming-systems) — Figma "inner page" › farming-systems redesign v3 · lighter copy (547:1636). */
 import { asset } from '../asset.js';
 import { ROUTES } from '../content.js';
 
@@ -15,20 +15,45 @@ export const hero = {
 
 export const intro = {
   lead:
-    '‘Intensive agriculture’, or intensive farming, by its very term, is characterized by higher use of inputs such as capital and labour for every unit land area that is cultivated, and this way, it is designed to produce higher yields. By using smart farming system and techniques, intensive farming is able to produce higher yields and achieve economies of scale, and is thus synonymous with industrial agriculture.',
-  columns: [
-    'Such industrial agriculture has been greatly supported through agricultural methods such as planting multiple crops a year, reducing the time period of leaving the land fallow, and increasing cultivars. (A cultivar is a plant or a group of plants selected for desirable characteristics that can be maintained through propagation, mostly produced by careful breeding).',
-    'Intensive farming also uses an increased amount of fertilisers and plant growth regulators, pesticides, mechanization and smart farming technologies. Most of the meat, dairy, eggs, fruits and vegetables in the supermarkets, at least of developed nations, come from such agriculture. Under such an industrial agricultural system, all agricultural operations require a thorough and detailed analysis of growing conditions, including weather, soil, water, weeds and pests. Data collection and analysis is also carried out on a widespread basis, and this calls for a user-friendly mobile technological applications.',
+    'Intensive agriculture puts more capital, labour and technology into every acre to grow higher yields. Powered by smart farming systems, it delivers the economies of scale behind modern industrial agriculture.',
+  points: [
+    { icon: 'Sprout', title: 'More harvests per year', text: 'Multiple crops a season, shorter fallow periods and improved cultivars.' },
+    { icon: 'Boxes', title: 'Higher-input farming', text: 'Fertilisers, growth regulators, pesticides and mechanisation lift output.' },
+    { icon: 'Store', title: 'Feeds modern supermarkets', text: 'Most meat, dairy, eggs and produce in developed markets comes from it.' },
+    { icon: 'Smartphone', title: 'Runs on field data', text: 'Weather, soil, water, weeds and pests tracked through easy mobile apps.' },
   ],
 };
 
 export const evolution = {
   title: ['The ', 'evolution', ' of intensive agriculture'],
   text:
-    'Let’s look at how agricultural systems evolved and led to a situation that created such varied use for mobile technological applications. Between the 16th and 19th centuries, agricultural and industrial development complemented each other. New agricultural techniques emerged – such as enclosure, mechanization, four-field crop rotation and selective breeding. These were important innovations that increased agricultural production and net output, and it freed up a significant percent of the workforce to contribute instead to the industrial revolution.',
+    'Between the 16th and 19th centuries, farming and industry grew up together. Four innovations raised output and freed workers for the industrial revolution — setting the stage for today’s mobile farm technology.',
+  innovations: ['Enclosure', 'Mechanization', 'Four-field crop rotation', 'Selective breeding'],
   milestones: [
-    { icon: 'Factory', text: 'With the advent of the industrial revolution, industrial agriculture surged. What were the different ways in which mechanization changed agricultural processes? As a first innovation, the horse-drawn harvester revolutionized harvesting and inventions such as cotton gin reduced the cost of processing. Threshers and tractors replaced draft animals. All of these made it possible for individual farmers to manage large farms.' },
-    { icon: 'Sprout', dark: true, text: 'Further, scientific experiments in plant growth revealed that nitrogen, potassium and phosphorous were critical factors in plant growth; and this knowledge was used in the manufacture of synthetic fertilizers – further increasing crop yields. The chemicals left over after World War II was used to produce synthetic pesticides. But within a few years of use of synthetic fertilizers and pesticides, the first concerns of serious side effects such as soil compaction, soil erosion and health concerns about toxins entering the food supply also became exposed. This eventually led to the idea of smart farming system and sustainable agriculture.' },
+    {
+      icon: 'Factory',
+      era: '18th–19th century · Industrial revolution',
+      title: 'Machines take over the field',
+      points: [
+        'Horse-drawn harvesters transformed harvesting',
+        'The cotton gin cut the cost of processing',
+        'Threshers and tractors replaced draft animals',
+        'One farmer could now manage a large farm',
+      ],
+    },
+    {
+      icon: 'Sprout',
+      dark: true,
+      era: '20th century · Chemistry',
+      title: 'Synthetic inputs lift yields — at a cost',
+      points: [
+        'Nitrogen, potassium and phosphorus proved critical to growth',
+        'Synthetic fertilisers pushed crop yields higher',
+        'Post-WWII chemicals were repurposed as pesticides',
+        'Soil erosion and food-toxin concerns soon followed',
+      ],
+      outcome: 'The push for smart, sustainable farming begins',
+    },
   ],
 };
 
@@ -41,18 +66,30 @@ export const sustainable = {
     'The strongest driver of specialized modern agricultural production however, is economics. But today, both the farming community and the general consumer is increasingly questioning this industrialised production technique and asking questions about how food is produced and whether they are sustainable into the future. ‘Sustainable agriculture’ is thus an emerging way of farming, and even though it is strongly associated with the organic sector, it is also a great deal more than that.',
   ],
   statement: 'When an agricultural production system is sustainable, it is resilient, adaptable to change and does not deplete the resource base.',
-  after:
-    'So, the comprehensive term called ‘Sustainable integrated farming systems’ comprises many dimensions-organic production, vertically integrated business, supply chain management and brand building. In some countries, even organic production has moved on from a cottage industry to a highly industrialized one, leading the way in integrated agriculture with some excellent applications of smart learning technologies and learning opportunities for conventional production systems.',
+  after: {
+    image: img('farming-systems/organic'),
+    imageAlt: 'Farmer carrying a crate of freshly harvested organic vegetables',
+    lead: 'That’s why ‘Sustainable integrated farming systems’ is such a broad term. It spans four dimensions:',
+    dimensions: ['Organic production', 'Vertically integrated business', 'Supply chain management', 'Brand building'],
+    text: 'In some countries, organic production has grown from a cottage industry into a highly industrialised one — with smart learning technologies leading the way.',
+  },
 };
 
 export const integrated = {
   title: ['Intensive ', 'integrated farming systems'],
   image: img('farming-systems/integrated'),
   imageAlt: 'Integrated farm with crops and livestock',
-  paragraphs: [
-    'Throw in livestock-rearing to the already existing intensive farming systems, and you have intensive integrated agriculture or farming systems. Combining agriculture and livestock is seen to have multiple benefits. It is also an ideal system for smallholder farmers, as it is much more economical for farmers to raise animals in an integrated farm. The fodder comes from the farm and thus meets the energy needs of the animals.',
-    'The dung can also be used as fuel in biogas plants. Apart from providing dairy products, the animals are also efficient in recycling organic and crop residues from the farm. Such integrated farming systems, or at least multi-cropped ‘mixed’ farms was once the backbone of all agricultural production systems in the western world. But they gradually separated in the 20th century owing to specialization of production systems. Almost all arable land through North America and Europe is not intensively and exclusively cropped and livestock production is separated and intensified. This was motivated firstly by the economic efficiency of specialization and secondly the advent of cheap synthetic nitrogen fertilizer. No longer was cropping reliant on animals as a source of fertility.',
+  lead: 'Add livestock to intensive cropping and you get an integrated farming system — crops and animals feed each other. It’s especially economical for smallholder farmers.',
+  benefits: [
+    { icon: 'Sprout', title: 'Fodder from the farm', text: 'Home-grown feed meets the animals’ energy needs.' },
+    { icon: 'Flame', title: 'Dung becomes biogas', text: 'Manure fuels on-farm biogas plants.' },
+    { icon: 'RefreshCw', title: 'Residues recycled', text: 'Animals turn crop and organic waste into value.' },
+    { icon: 'PiggyBank', title: 'Dairy and extra income', text: 'More products from the same land.' },
   ],
+  split: {
+    label: 'Why they split',
+    text: 'Mixed farms were once the backbone of Western agriculture. In the 20th century, specialisation and cheap synthetic nitrogen separated crops from livestock — cropping no longer relied on animals for fertility.',
+  },
   question: 'But, the question is, just because some things can be separated, should they be separated?',
 };
 

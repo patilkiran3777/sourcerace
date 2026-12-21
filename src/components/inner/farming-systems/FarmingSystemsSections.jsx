@@ -1,11 +1,31 @@
 /* Page-specific sections for /farming-systems (long-form editorial chapters). */
 import useSectionReveal from '../../../hooks/useSectionReveal.js';
 import Button from '../../ui/Button.jsx';
-import { AccentTitle, SectionHead } from '../InnerShared.jsx';
+import { AccentTitle, SectionHead, CheckList } from '../InnerShared.jsx';
 import { Icon } from '../icons.jsx';
 import {
   hero as HE, intro as IN, evolution as EV, sustainable as SU, integrated as IG, impact as IM, ict as IC, closing as CL,
 } from '../../../data/inner/farmingSystems.js';
+
+/* Figma "Farming / Point card": icon tile + title + one-line body (light or dark). */
+function PointCard({ icon, title, text, dark }) {
+  return (
+    <li className={`fs-point${dark ? ' fs-point--dark' : ''}`}>
+      <span className={`fs-point__ico${dark ? ' is-lime' : ''}`}><Icon name={icon} size={26} /></span>
+      <h3>{title}</h3>
+      <p>{text}</p>
+    </li>
+  );
+}
+
+/* Figma "Farming / Chip": dot + label pill. */
+function Chips({ items, label }) {
+  return (
+    <ul className="fs-chips" aria-label={label}>
+      {items.map((t) => <li key={t}>{t}</li>)}
+    </ul>
+  );
+}
 
 export function HeroCta() {
   return <div data-reveal=""><Button href={HE.cta.href} className="fs-hero__btn">{HE.cta.label}</Button></div>;
@@ -17,9 +37,9 @@ export function Intro() {
     <section className="in-sec fs-intro" ref={ref} aria-label="Introduction">
       <div className="in-wrap">
         <p className="fs-intro__lead" data-reveal="">{IN.lead}</p>
-        <div className="fs-cols" data-reveal-group="">
-          {IN.columns.map((t) => <p key={t.slice(0, 20)}>{t}</p>)}
-        </div>
+        <ul className="fs-points" data-reveal-group="">
+          {IN.points.map((pt) => <PointCard key={pt.title} {...pt} />)}
+        </ul>
       </div>
     </section>
   );
@@ -30,7 +50,15 @@ export function Evolution() {
   return (
     <section className="in-sec in-sec--cream" ref={ref} aria-labelledby="fs-evo-title">
       <div className="in-wrap">
-        <SectionHead title={EV.title} text={EV.text} id="fs-evo-title" className="fs-head" />
+        <SectionHead
+          title={EV.title} id="fs-evo-title" className="fs-head"
+          aside={(
+            <div className="fs-head__copy" data-reveal="">
+              <p>{EV.text}</p>
+              <Chips items={EV.innovations} label="Key innovations" />
+            </div>
+          )}
+        />
         <ol className="fs-timeline" data-reveal-group="">
           {EV.milestones.map((m) => (
             <li key={m.icon} className={`fs-milestone${m.dark ? ' fs-milestone--dark' : ''}`}>
@@ -38,7 +66,12 @@ export function Evolution() {
                 <span className={`in-ico${m.dark ? ' in-ico--lime' : ''}`}><Icon name={m.icon} /></span>
                 <span className="fs-milestone__rail" aria-hidden="true" />
               </div>
-              <p>{m.text}</p>
+              <div className="fs-milestone__title">
+                <p className="fs-milestone__era">{m.era}</p>
+                <h3>{m.title}</h3>
+              </div>
+              <CheckList items={m.points} dark={m.dark} />
+              {m.outcome && <p className="fs-milestone__outcome">→ {m.outcome}</p>}
             </li>
           ))}
         </ol>
@@ -49,6 +82,7 @@ export function Evolution() {
 
 export function Sustainable() {
   const ref = useSectionReveal();
+  const AF = SU.after;
   return (
     <section className="in-sec" ref={ref} aria-labelledby="fs-sus-title">
       <div className="in-wrap">
@@ -63,7 +97,14 @@ export function Sustainable() {
           <span className="fs-band__icon" aria-hidden="true"><Icon name="Sprout" size={40} /></span>
           <p>{SU.statement}</p>
         </blockquote>
-        <p className="fs-body fs-after" data-reveal="">{SU.after}</p>
+        <div className="fs-after">
+          <div className="fs-after__photo" data-reveal-image=""><img src={AF.image} alt={AF.imageAlt} loading="lazy" /></div>
+          <div className="fs-after__copy" data-reveal="">
+            <p className="fs-body">{AF.lead}</p>
+            <Chips items={AF.dimensions} label="Dimensions of sustainable integrated farming" />
+            <p className="fs-body">{AF.text}</p>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -76,8 +117,15 @@ export function Integrated() {
       <div className="in-wrap">
         <SectionHead title={IG.title} id="fs-int-title" dark className="fs-head--dark" />
         <div className="fs-int">
-          <div className="fs-int__copy" data-reveal-group="">
-            {IG.paragraphs.map((t) => <p key={t.slice(0, 20)}>{t}</p>)}
+          <div className="fs-int__copy">
+            <p data-reveal="">{IG.lead}</p>
+            <ul className="fs-points fs-points--2" data-reveal-group="">
+              {IG.benefits.map((pt) => <PointCard key={pt.title} {...pt} dark />)}
+            </ul>
+            <div className="fs-split" data-reveal="">
+              <p className="fs-split__label">{IG.split.label}</p>
+              <p>{IG.split.text}</p>
+            </div>
           </div>
           <div className="fs-int__visual">
             <div className="fs-int__photo" data-reveal-image=""><img src={IG.image} alt={IG.imageAlt} loading="lazy" /></div>

@@ -1,4 +1,4 @@
-/* Farm Management page (/farm-management) — Figma "inner page" › farm-management (380:9542). */
+/* Farm Management page (/farm-management) — Figma "inner page" › farm-management v2 · review fixes (554:1769). */
 import { asset } from '../asset.js';
 
 const img = (p) => asset(`/images/inner/farm-management/${p}.webp`);
@@ -38,8 +38,8 @@ export const records = {
 };
 
 export const countries = {
-  title: ['Our smart farming systems are implemented in ', '28 countries', ' across commodities'],
-  stat: '28',
+  title: ['Our smart farming systems are implemented in ', '37 countries', ' across commodities'],
+  stat: { value: '37', label: 'Countries', caption: ['Live deployments across', '7 commodity value chains'] },
   items: ['Coffee', 'Cocoa', 'Palm Oil', 'Organic Cotton', 'Horticulture', 'Spices', 'Vanilla'],
 };
 

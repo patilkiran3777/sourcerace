@@ -1,7 +1,7 @@
 /* Page-specific sections for /supply-chain-management. */
 import useSectionReveal from '../../../hooks/useSectionReveal.js';
 import Button from '../../ui/Button.jsx';
-import { AccentTitle, Eyebrow } from '../InnerShared.jsx';
+import { AccentTitle, Eyebrow, CheckList } from '../InnerShared.jsx';
 import { benefit as BE, gps as GP, cta as CT } from '../../../data/inner/supplyChain.js';
 
 export function Benefit() {
@@ -44,6 +44,7 @@ export function GpsTracking() {
             <AccentTitle parts={GP.title} id="sc-gps-title" className="in-h2" />
           </div>
           <p className="in-split__text" data-reveal="">{GP.text}</p>
+          <CheckList items={GP.benefits} dark />
         </div>
       </div>
     </section>
