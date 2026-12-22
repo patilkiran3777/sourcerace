@@ -25,6 +25,7 @@
   position: absolute; top: 50%; left: 50%; height: 118%; width: auto; aspect-ratio: 16 / 9; border: 0;
   transform: translate(-50%, -50%);
 }
+.inline-yt video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* bottom-left: the fixed meeting tab on the right edge can overlap the right corner */
 .inline-yt__controls { position: absolute; left: clamp(14px, 1.4vw, 24px); bottom: clamp(14px, 1.4vw, 24px); z-index: 2; display: flex; gap: 8px; }
 .inline-yt__controls button {

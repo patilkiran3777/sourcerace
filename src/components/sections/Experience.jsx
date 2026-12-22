@@ -2,7 +2,7 @@ import { experience } from '../../data/content.js';
 import Button from '../ui/Button.jsx';
 import SplitText from '../ui/SplitText.jsx';
 import { Leaf } from '../ui/Icons.jsx';
-import InlineYouTube from '../ui/InlineYouTube.jsx';
+import InlineVideo from '../ui/InlineVideo.jsx';
 import useSectionReveal from '../../hooks/useSectionReveal.js';
 import '../../styles/sections/experience.css';
 
@@ -29,10 +29,10 @@ export default function Experience() {
           </div>
         </div>
 
-        {/* Poster image shows until the inline clip starts (and stays if YouTube can't load). */}
+        {/* Poster image shows until the inline clip starts . */}
         <div className="experience__media" data-reveal-image="">
           <img src={video.thumbnail} alt="" loading="lazy" width="670" height="629" data-parallax="8" />
-          <InlineYouTube id={video.youtubeId} start={video.start} end={video.end} title={video.title} />
+          <InlineVideo src={video.src} title={video.title} />
         </div>
       </div>
     </section>

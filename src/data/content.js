@@ -363,11 +363,9 @@ export const experience = {
   cta: { label: 'Explore More', href: ROUTES.about },
   video: {
     thumbnail: img('experience/video-thumb'),
-    // https://www.youtube.com/watch?v=3V2oz7fhBG4 — clip plays 0:28 → 1:00 (seconds).
-    youtubeId: '3V2oz7fhBG4',
-    start: 28,
-    end: 60,
-    title: 'EUDR Compliance Explained | Traceability & Sustainable Supply Chains',
+    // Self-hosted clip: "SourceTrace Website Video 2" (re-encoded for web, 4 MB).
+    src: asset('/videos/experience.mp4'),
+    title: 'SourceTrace: digitising the first mile',
   },
 };
 
