@@ -1,6 +1,6 @@
 import { InnerHero, MediaWhitepaper, Faq, usePageTitle, InnerPage } from '../components/inner/InnerShared.jsx';
 import {
-  HeroTag, HeroCopy, HeroVisual, Standards, Stakeholders, NbsMrv, DataGap, Audience, Lifecycle, WhyCarbonTrace, Satellite, ClosingCta,
+  HeroCopy, HeroVisual, Standards, Stakeholders, NbsMrv, DataGap, Audience, Lifecycle, WhyCarbonTrace, Satellite, ClosingCta,
 } from '../components/inner/carbon-farming/CarbonFarmingSections.jsx';
 import { meta, hero, faq } from '../data/inner/carbonFarming.js';
 import '../styles/pages/inner-carbon-farming.css';
@@ -10,7 +10,7 @@ export default function CarbonFarming() {
   usePageTitle(meta.title);
   return (
     <InnerPage>
-      <InnerHero className="cf-hero" eyebrow={<HeroTag />} title={hero.title} visual={<HeroVisual />} below={<Standards />}>
+      <InnerHero className="cf-hero" title={hero.title} visual={<HeroVisual />} below={<Standards />}>
         <HeroCopy />
       </InnerHero>
       <Stakeholders />

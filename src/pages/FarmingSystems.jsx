@@ -10,7 +10,7 @@ export default function FarmingSystems() {
   usePageTitle(meta.title);
   return (
     <InnerPage>
-      <InnerHero title={hero.title} image={hero.image} imageAlt={hero.imageAlt}><HeroCta /></InnerHero>
+      <InnerHero title={hero.title} text={hero.text} image={hero.image} imageAlt={hero.imageAlt}><HeroCta /></InnerHero>
       <Intro />
       <Evolution />
       <Sustainable />

@@ -84,7 +84,7 @@
   background: radial-gradient(ellipse 120% 54% at 50% 100%, rgba(192, 238, 17, 0.3), rgba(192, 238, 17, 0) 100%), var(--in-cream);
   overflow: hidden;
 }
-.in-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 760px); gap: clamp(32px, 4.2vw, 80px); align-items: center; }
+.in-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(760px, 55%)); gap: clamp(32px, 4.2vw, 80px); align-items: center; }
 .in-hero__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
 .in-hero__copy > .in-eyebrow + .in-title { margin-top: -8px; }
 .in-hero__title { font-size: clamp(2.4rem, 1.2rem + 3vw, 4.5rem); line-height: 1.08; letter-spacing: -0.02em; }

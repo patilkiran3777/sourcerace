@@ -11,16 +11,6 @@ import {
 const pad = (n) => String(n).padStart(2, '0');
 
 /* ---------- Hero pieces (rendered inside the shared InnerHero) ---------- */
-export function HeroTag() {
-  return (
-    <>
-      <span>{HE.tag}</span>
-      <span className="cf-tag__rule" aria-hidden="true" />
-      <span className="cf-tag__note">{HE.tagNote}</span>
-    </>
-  );
-}
-
 export function HeroCopy() {
   return (
     <>

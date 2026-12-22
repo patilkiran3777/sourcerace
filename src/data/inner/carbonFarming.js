@@ -7,8 +7,6 @@ const img = (p) => asset(`/images/inner/carbon-farming/${p}.webp`);
 export const meta = { title: 'Carbon Farming & Carbon MRV Software — CarbonTrace | SourceTrace' };
 
 export const hero = {
-  tag: 'Carbon MRV',
-  tagNote: 'Measure · Report · Verify',
   title: ['Carbon', 'Trace'],
   sub: ['Measure · Report · Verify', ' for Trusted Climate Impact and Carbon Finance'],
   text: [

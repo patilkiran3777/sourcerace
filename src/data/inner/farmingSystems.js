@@ -8,6 +8,8 @@ export const meta = { title: 'Smart Farming System & Technologies | SourceTrace'
 
 export const hero = {
   title: ['Smart Farming System & ', 'Technologies'],
+  text:
+    'DATAGREEN brings every part of the farm onto one digital platform, from crop planning and input use to harvest, quality and sales. Field teams capture data on easy mobile apps, even offline, while managers track yields, costs and compliance on live dashboards. The result is higher productivity, less waste and farming that is more profitable and sustainable.',
   image: img('farm-traceability/farmer'),
   imageAlt: 'Farmer kneeling between crop rows, recording data on a tablet',
   cta: { label: 'Request a Demo', href: ROUTES.demo },
